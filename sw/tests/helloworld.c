@@ -6,11 +6,15 @@
 // Christopher Reinwardt <creinwar@student.ethz.ch>
 // Paul Scheffler <paulsc@iis.ee.ethz.ch>
 
+#include <stdint.h>
+#include <stddef.h>
+
 #include "regs/cheshire.h"
 #include "dif/clint.h"
 #include "dif/uart.h"
 #include "params.h"
 #include "util.h"
+#include "printf.h"
 
 int main(void) {
     char str[] = "Hello World!\r\n";
@@ -19,5 +23,8 @@ int main(void) {
     uart_init(&__uart_base_addr__, reset_freq, __BOOT_BAUDRATE);
     uart_write_str(&__uart_base_addr__, str, sizeof(str) - 1);
     uart_write_flush(&__uart_base_addr__);
+
+    printf("Running: L1D Interference\r\n");
+
     return 0;
 }
