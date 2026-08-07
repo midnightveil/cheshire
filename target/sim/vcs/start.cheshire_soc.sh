@@ -5,6 +5,8 @@
 #
 # Cyril Koenig <cykoenig@iis.ee.ethz.ch>
 
+set -eo pipefail
+
 TESTBENCH=tb_cheshire_soc
 
 # Set full path to c++ compiler.
@@ -24,7 +26,7 @@ flags="-full64 -kdb "
 # Set default to fast simulation flags.
 if [ -z "${VCSARGS}" ]; then
     # Use -debug_access+all for waveform debugging
-    flags+="-O2 -debug_access=r -debug_region=1,${TESTBENCH} "
+    flags+="-O2 -debug_access=+all -debug_region=1,${TESTBENCH} "
 fi
 
 flags+="-cpp ${CXX_PATH} "

@@ -118,6 +118,11 @@ module cheshire_soc import cheshire_pkg::*; #(
 
   import cheshire_addrmap_pkg::*;
 
+  initial begin
+    $dumpvars(0);
+    $dumpfile("dump.vcd");
+  end
+
   //////////////////
   //  Interrupts  //
   //////////////////
