@@ -26,7 +26,7 @@ flags="-full64 -kdb "
 # Set default to fast simulation flags.
 if [ -z "${VCSARGS}" ]; then
     # Use -debug_access+all for waveform debugging
-    flags+="-O2 -debug_access=+all -debug_region=1,${TESTBENCH} "
+    flags+="-O2 -debug_access+all -debug_region=1,${TESTBENCH} "
 fi
 
 flags+="-cpp ${CXX_PATH} "
@@ -48,6 +48,12 @@ if [ -n "${USE_DRAMSYS}" ]; then
         pargs+="-sv_lib ${DRAMSYS_LIB}/libDRAMSys_Simulator "
     fi
 fi
+
+flags+="-fgp "
+pargs+="-fgp=num_threads:5 "
+
+# https://github.com/lowRISC/opentitan/pull/27467
+flags+="-Xcflags='-Wno-error=implicit-function-declaration' "
 
 COLOR_NC='\e[0m'
 COLOR_BLUE='\e[0;34m'
